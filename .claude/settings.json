@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd front && npx eslint --fix \"$CLAUDE_FILE_PATH\" 2>/dev/null || true"
+          },
+          {
+            "type": "command",
+            "command": "cd front && npx stylelint --fix \"$CLAUDE_FILE_PATH\" 2>/dev/null || true"
+          },
+          {
+            "type": "command",
+            "command": "cd front && npx tsc --noEmit --skipLibCheck 2>&1 | grep -A 2 \"$CLAUDE_FILE_PATH\" || true"
+          },
+          {
+            "type": "command",
+            "command": "cd front && npx eslint \"$CLAUDE_FILE_PATH\" -f json 2>/dev/null | grep -o '\"ruleId\":\"[^\"]*\"' | sort | uniq -c | sort -rn | head -5 > /tmp/claude-lint-patterns.log 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
